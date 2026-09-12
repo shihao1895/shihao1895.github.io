@@ -59,11 +59,11 @@ a:hover {
 
 <span class='anchor' id='about-me'></span>
 
-My name is **Hao Shi (石昊)**, an incoming Ph.D. student at [HKU MMLab](https://mmlab.hk), where I will be advised by Prof. [Ping Luo](https://scholar.google.com/citations?user=aXdjxb4AAAAJ) starting in Fall 2026.
+My name is **Hao Shi (石昊)**, a first-year Ph.D. student at [HKU MMLab](https://mmlab.hk), where I am advised by Prof. [Ping Luo](https://scholar.google.com/citations?user=aXdjxb4AAAAJ).
 
-Previously, I received my Master's degree from Tsinghua University, where I was a member of [Tsinghua Leap Lab](https://www.leaplab.ai) and was advised by Prof. [Gao Huang](https://scholar.google.com/citations?user=-P9LwcgAAAAJ) and Dr. [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ).
+Previously, I received my Master's degree from Tsinghua University, where I was a member of [Tsinghua LeapLab](https://www.leaplab.ai) and was advised by Prof. [Gao Huang](https://scholar.google.com/citations?user=-P9LwcgAAAAJ) and Dr. [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ).
 
-My research focuses on **Embodied AI, Robot Learning, VLA, and World Model**, aiming to build foundation models for general robotic systems. 
+My research focuses on Embodied AI, Robot Learning, VLA, and World Model, aiming to build foundation models for general robotic systems.
 
 
 <!-- # 🔥 News
@@ -129,7 +129,7 @@ Under Review 2026 |
 [Homepage](https://shihao1895.github.io/MemoryVLA) |
 [Huggingface](https://huggingface.co/collections/shihao1895/memoryvla)
 
-- MemoryVLA is among the early works to explore memory in VLA models, introducing a hippocampus-inspired memory to capture temporal dependencies. It has since been <span style="color:red">cited over 100 times</span>, including by [Physical Intelligence](https://www.pi.website/).
+- MemoryVLA is among the early works to explore memory in VLA models, introducing a hippocampus-inspired memory to capture temporal dependencies. It has since been <span style="color:red">cited over 180 times</span>, including by [Physical Intelligence](https://www.pi.website/).
 </div>
 </div>
 
@@ -159,9 +159,9 @@ Under Review 2026 |
 
 Lin Sun\*, Bin Xie\*, Yingfei Liu, **Hao Shi**, Tiancai Wang, Jiale Cao✉
 
-**IROS 2026** |
+**IROS 2026 <span style="color:red">Best Paper Award on Cognitive Robotics Finalist</span>** |
 [Paper](https://arxiv.org/abs/2508.09071) |
-[Code](https://github.com/linsun449/GeoVLA) |
+[Code](https://github.com/linsun449/geovla.code) |
 [Homepage](https://linsun449.github.io/GeoVLA)
 
 - GeoVLA is a unified VLA framework that bridges 2D semantics and 3D geometry.
@@ -199,7 +199,7 @@ Technical Report 2025 |
 [Homepage](https://dexbotic.com) |
 [Huggingface](https://huggingface.co/collections/Dexmal/dexbotic)
 
-- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">1200+ GitHub stars</span>.
+- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">1400+ GitHub stars</span>.
 </div>
 </div>
 
@@ -281,6 +281,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 # 🎖 Honors and Awards
+- *2026.09,*  IROS 2026 <span style="color:red">Best Paper Award on Cognitive Robotics Finalist</span>
 - *2026.06,*  Tsinghua University Outstanding Master's Thesis Award. (Top 5% in THU)
 - *2026.06,*  Beijing Outstanding Graduate Award. (<span style="color:red">Only 1 Master</span> in Dept. Automation, THU)
 - *2026.06,*  3rd Prize in CVPR 2026 ManiSkill-ViTac Challenge.
@@ -300,7 +301,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <img src="images/hku_logo.png" alt="The University of Hong Kong">
   <div>
     <strong>2026.09 – 2030.06 (expected)</strong><br>
-    Incoming Ph.D. @ <a href="https://mmlab.hk">MMLAB</a>, HKU, Hong Kong.<br>
+    Ph.D. @ <a href="https://mmlab.hk">MMLAB</a>, HKU, Hong Kong.<br>
     Advisor: Prof. <a href="https://scholar.google.com/citations?user=aXdjxb4AAAAJ">Ping Luo</a><br>
   </div>
 </div>
@@ -335,10 +336,22 @@ document.addEventListener('DOMContentLoaded', function () {
 # 💻 Internship
 <div class="edu">
   <div style="display: flex; align-items: center; margin-right: 16px;">
+    <img src="images/kinetixai_logo.png" alt="Kinetix AI" style="width: 90px;">
+  </div>
+  <div>
+    <strong>2026.09 – present</strong><br>
+    <strong>Kinetix AI</strong>, Algorithm and Data R&D Department, Shenzhen<br>
+    Mentor:
+    <a href="https://scholar.google.com/citations?user=aXdjxb4AAAAJ">Ping Luo</a>
+  </div>
+</div>
+
+<div class="edu">
+  <div style="display: flex; align-items: center; margin-right: 16px;">
     <img src="images/dexmal_logo.png" alt="Dexmal" style="width: 90px;">
   </div>
   <div>
-    <strong>2025.03 – present</strong><br>
+    <strong>2025.03 – 2026.08</strong><br>
     <strong>Dexmal</strong>, Embodied Foundation Algorithm Group, Beijing<br>
     Mentors:
     <a href="https://scholar.google.com/citations?user=YI0sRroAAAAJ">Tiancai Wang</a>,
@@ -373,4 +386,4 @@ document.addEventListener('DOMContentLoaded', function () {
 # 🎓 Service
 Reviewer / PC Member: 
 
-- ICML, ICLR, NeurIPS, CVPR, ICCV, AAAI, IROS, TMLR
+- ICML, ICLR, NeurIPS, CVPR, ICCV, AAAI, IROS, RAL, TMLR

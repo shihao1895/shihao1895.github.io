@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Hao Shi (石昊)"
-description              : "Tsinghua University"
+description              : "HKU MMLAB"
 repository               : "shihao1895/shihao1895.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -23,7 +23,7 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Hao Shi (石昊)"
   avatar           : "images/avatar.jpg"
-  bio              : "Master's Student in Robot Learning"
+  bio              : "Ph.D. Student in Robot Learning"
   location         : "Beijing, China"
   # employer         : "Tsinghua University"
   pubmed           : 
@@ -80,6 +80,11 @@ exclude:
   - Gruntfile.js
   - LICENSE
   - README
+  - run_server.sh
+  - run_server.ps1
+  - run_server.cmd
+  - .jekyll-serve.log
+  - .jekyll-serve.err.log
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins

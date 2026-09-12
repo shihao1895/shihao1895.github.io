@@ -3,3 +3,7 @@ push.sh
 .DS_Store
 .jekyll-serve.err.log
 .jekyll-serve.log
+.bundle/
+vendor/bundle/
+.sass-cache/
+.jekyll-metadata
