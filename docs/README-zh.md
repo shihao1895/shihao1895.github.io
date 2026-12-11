@@ -39,6 +39,7 @@ AcadHomepage
     1. 在你的谷歌学术引用页面的url里找到你的谷歌学术ID：例如，在url https://scholar.google.com/citations?user=SCHOLAR_ID 中，`SCHOLAR_ID`部分即为你的谷歌学术ID。
     1. 将 `_config.yml` 中的 `author.googlescholar` 设为你的谷歌学术主页 URL。
     1. 在仓库中启用 GitHub Actions。工作流将 `gs_data.json` 写入 `google-scholar-stats` 分支。推送到 `main`、每天北京时间中午 12:00 或在 Actions 页面手动运行均可触发更新。
+    1. 如果 GitHub runner 无法访问 Google Scholar，在仓库的 Settings → Secrets and variables → Actions 中添加名为 `SERPAPI_API_KEY` 的仓库密钥。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题

@@ -37,6 +37,7 @@ Some examples:
     1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
     1. Set `author.googlescholar` in `_config.yml` to your Google Scholar profile URL.
     1. Enable GitHub Actions on your repository. The workflow writes `gs_data.json` to the `google-scholar-stats` branch on pushes to `main`, daily at 04:00 UTC, and when started manually from the Actions tab.
+    1. If the GitHub runner cannot reach Google Scholar, add a SerpApi key as the `SERPAPI_API_KEY` repository secret in Settings → Secrets and variables → Actions.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

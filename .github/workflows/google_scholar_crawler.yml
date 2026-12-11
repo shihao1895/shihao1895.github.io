@@ -26,6 +26,9 @@ jobs:
           cache-dependency-path: google_scholar_crawler/requirements.txt
 
       - name: Fetch citation data
+        timeout-minutes: 3
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: |
           python -m pip install -r google_scholar_crawler/requirements.txt
           python google_scholar_crawler/main.py
