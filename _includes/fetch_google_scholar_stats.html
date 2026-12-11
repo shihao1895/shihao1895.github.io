@@ -1,19 +1,41 @@
+{% if site.google_scholar_stats_use_cdn %}
+  {% assign scholar_data_url = 'https://cdn.jsdelivr.net/gh/' | append: site.repository | append: '@google-scholar-stats/gs_data.json' %}
+{% else %}
+  {% assign scholar_data_url = 'https://raw.githubusercontent.com/' | append: site.repository | append: '/google-scholar-stats/gs_data.json' %}
+{% endif %}
+{% assign scholar_api_url = 'https://api.github.com/repos/' | append: site.repository | append: '/contents/gs_data.json?ref=google-scholar-stats' %}
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
+  document.addEventListener('DOMContentLoaded', async () => {
+    const total = document.getElementById('total_cit');
+    const papers = document.querySelectorAll('.show_paper_citations');
+    if (!total && papers.length === 0) return;
+
+    try {
+      let response = await fetch({{ scholar_data_url | jsonify }}, {
+        signal: AbortSignal.timeout?.(4000)
+      }).catch(() => null);
+      if (!response?.ok) {
+        response = await fetch({{ scholar_api_url | jsonify }}, {
+          headers: { Accept: 'application/vnd.github.raw+json' }
         });
-    })
+      }
+      if (!response.ok) return;
+      const data = await response.json();
+
+      if (total && Number.isInteger(data.citedby) && data.citedby >= 0) {
+        total.textContent = data.citedby.toLocaleString('en-US');
+        const updated = new Date(data.updated);
+        total.title = Number.isNaN(updated.getTime()) ? '' :
+          'Citation count as of ' + updated.toLocaleDateString('en-CA');
+      }
+      for (const paper of papers) {
+        const citations = data.publications?.[paper.getAttribute('data')]?.num_citations;
+        if (Number.isInteger(citations) && citations >= 0) {
+          paper.textContent = '| Citations: ' + citations.toLocaleString('en-US');
+        }
+      }
+    } catch {
+      // Keep showing the last verified snapshot when fresh data is unavailable.
+    }
+  });
 </script>

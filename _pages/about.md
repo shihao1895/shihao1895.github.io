@@ -50,20 +50,13 @@ a:hover {
 </style>
 
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
 <span class='anchor' id='about-me'></span>
 
 My name is **Hao Shi (石昊)**, a first-year Ph.D. student at [HKU MMLab](https://mmlab.hk), where I am advised by Prof. [Ping Luo](https://scholar.google.com/citations?user=aXdjxb4AAAAJ).
 
-Previously, I received my Master's degree from Tsinghua University, where I was a member of [Tsinghua LeapLab](https://www.leaplab.ai) and was advised by Prof. [Gao Huang](https://scholar.google.com/citations?user=-P9LwcgAAAAJ) and Dr. [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ).
+Previously, I received my Master's degree from Tsinghua University [LeapLab](https://www.leaplab.ai), where I was advised by Prof. [Gao Huang](https://scholar.google.com/citations?user=-P9LwcgAAAAJ) and Dr. [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ).
 
-My research focuses on Embodied AI, Robot Learning, VLA, and World Model, aiming to build foundation models for general robotic systems.
+My research focuses on Embodied AI, Robot Learning, Agentic Robotics and VLA, aiming to build foundation models for general robotic systems.
 
 
 <!-- # 🔥 News
@@ -73,6 +66,14 @@ My research focuses on Embodied AI, Robot Learning, VLA, and World Model, aiming
 
 
 # 📝 Research
+
+{% assign scholar_snapshot = site.data.google_scholar %}
+<p class="citation-badge-row">
+  <a class="citation-badge" href="{{ site.author.googlescholar | escape }}">
+    <span>Citation</span>
+    <span class="citation-badge__count" id="total_cit" aria-live="polite"{% if scholar_snapshot %} title="Citation count as of {{ scholar_snapshot.updated | date: '%Y-%m-%d' }}"{% endif %}>{{ scholar_snapshot.citedby }}</span>
+  </a>
+</p>
 
 <div class="paper-filter" role="group" aria-label="Filter publications">
   <button class="paper-filter__button is-active" type="button" data-filter="all">All</button>
@@ -129,7 +130,7 @@ Under Review 2026 |
 [Homepage](https://shihao1895.github.io/MemoryVLA) |
 [Huggingface](https://huggingface.co/collections/shihao1895/memoryvla)
 
-- MemoryVLA is among the early works to explore memory in VLA models, introducing a hippocampus-inspired memory to capture temporal dependencies. It has since been <span style="color:red">cited over 180 times</span>, including by [Physical Intelligence](https://www.pi.website/).
+- MemoryVLA is among the early works to explore memory in VLA models, introducing a hippocampus-inspired memory to capture temporal dependencies. It has since been <span style="color:red">cited over 400 times</span>, including by [Physical Intelligence](https://www.pi.website/).
 </div>
 </div>
 
@@ -199,7 +200,7 @@ Technical Report 2025 |
 [Homepage](https://dexbotic.com) |
 [Huggingface](https://huggingface.co/collections/Dexmal/dexbotic)
 
-- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">1400+ GitHub stars</span>.
+- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">3200+ GitHub stars</span>.
 </div>
 </div>
 
@@ -221,23 +222,6 @@ Henry Zheng\*, **Hao Shi\***, Qihang Peng, Yong Xien Chng, Rui Huang, Yepeng Wen
 - DenseGrounding is an embodied perception framework for multi-view 3D visual grounding, which won the <span style="color:red">1st Place and Innovation Award</span> in CVPR 2024 Autonomous Grand Challenge ($9000).
 </div>
 </div>
-
-
-<!-- <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPRW 2024 (Oral)</div><img src='images/papers/denseg.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-**DenseG: Alleviating Vision-Language Feature Sparsity in Multi-View 3D Visual Grounding**
-
-Henry Zheng\*, **Hao Shi\***, Yong Xien Chng, Rui Huang, Zanlin Ni, Tianyi Tan, Qihang Peng, Yepeng Weng, Zhongchao Shi, Gao Huang✉
-
-*: equal contribution, ✉: corresponding author.
-
-**CVPR 2024 Workshop <span style="color:red">Oral</span>** |
-[Paper](https://opendrivelab.github.io/Challenge%202024/multiview_THU-LenovoAI.pdf) |
-[Code]()
-- **1st Place** and **Innovation Award** in CVPR 2024 Autonomous Grand Challenge, Embodied 3D Grounding Track (1/64 teams, 1/154 submissions).
-</div>
-</div> -->
 
 
 <div class='paper-box paper-box--lead'><div class='paper-box-image'><div><div class="badge">NeurIPS 2023</div><img src='images/papers/oldm.png' alt="sym" width="100%"></div></div>
@@ -280,17 +264,21 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
-# 🎖 Honors and Awards
+# 🎖 Awards
+**Academic Awards**
+- *2026.10,*  NeurIPS Top Reviewer Award.
 - *2026.09,*  IROS 2026 <span style="color:red">Best Paper Award on Cognitive Robotics Finalist</span>
-- *2026.06,*  Tsinghua University Outstanding Master's Thesis Award. (Top 5% in THU)
-- *2026.06,*  Beijing Outstanding Graduate Award. (<span style="color:red">Only 1 Master</span> in Dept. Automation, THU)
+- *2026.06,*  Tsinghua University Outstanding Master's Thesis Award. (**Top 5%**)
 - *2026.06,*  3rd Prize in CVPR 2026 ManiSkill-ViTac Challenge.
 - *2026.05,*  ICML Gold Reviewer Award.
-- *2026.01,*  Tsinghua University Deng Feng Fund. (￥15000)
-- *2025.11,*  Minghong Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10% in THU, ￥10000) 
-- *2024.11,*  Philobiblion Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10% in THU, ￥10000) 
+- *2026.01,*  Tsinghua University Deng Feng Fund.
 - *2024.06,*  **1st Place** and **Innovation Award** in CVPR 2024 Autonomous Grand Challenge, Embodied 3D Grounding Track. (<span style="color:red">1/154 submission, $9000</span>) 
-- *2023.11,*  CXMT Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10% in THU, ￥10000) 
+
+**Scholarship & Honor**
+- *2026.06,*  Beijing Outstanding Graduate Award. (<span style="color:red">Only 1 Master</span> in Dept. Automation, THU)
+- *2025.11,*  Minghong Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10%)
+- *2024.11,*  Philobiblion Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10%)
+- *2023.11,*  CXMT Scholarship, Tsinghua University Comprehensive Excellence 1st Prize. (Top 10%)
 - *2023.06,*  Tianjin University Outstanding Bachelor’s Thesis Award. 
 <!-- - *2023.06,*  Tianjin University Outstanding Graduate Award.  -->
 - *2021.12,*  Huawei Intelligent Base Scholarship, Ministry of Education-Huawei Intelligent Base Future Star. 
@@ -342,7 +330,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <strong>2026.09 – present</strong><br>
     <strong>Kinetix AI</strong>, Algorithm and Data R&D Department, Shenzhen<br>
     Mentor:
-    <a href="https://scholar.google.com/citations?user=aXdjxb4AAAAJ">Ping Luo</a>
+    <a href="https://scholar.google.com/citations?user=aXdjxb4AAAAJ">Ping Luo</a> and
+    <a href="https://scholar.google.com/citations?user=gHy232gAAAAJ">Yanming Shao</a>
   </div>
 </div>
 
@@ -384,6 +373,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 # 🎓 Service
-Reviewer / PC Member: 
+**Reviewer / PC Member**
+- Machine Learning: TPAMI, ICML, ICLR, NeurIPS, CVPR, ICCV, AAAI, TMLR
+- Robotics: ICRA, IROS, CoRL, RAL, TRL
 
-- ICML, ICLR, NeurIPS, CVPR, ICCV, AAAI, IROS, RAL, TMLR
+**Academic Service Awards**
+- ICML Gold Reviewer Award
+- NeurIPS Top Reviewer Award
