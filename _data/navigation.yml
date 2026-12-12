@@ -7,7 +7,7 @@ main:
   #   url: "/#-news"
 
   - title: "Research"
-    url: "/#-research"
+    url: "/#research"
 
   - title: "Awards"
     url: "/#-awards"

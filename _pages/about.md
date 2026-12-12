@@ -66,6 +66,7 @@ My research focuses on Embodied AI, Robot Learning, Agentic Robotics and VLA, ai
 
 
 # 📝 Research
+{: #research}
 
 {% assign scholar_snapshot = site.data.google_scholar %}
 <p class="citation-badge-row">
@@ -75,10 +76,13 @@ My research focuses on Embodied AI, Robot Learning, Agentic Robotics and VLA, ai
   </a>
 </p>
 
+## Papers
 <div class="paper-filter" role="group" aria-label="Filter publications">
   <button class="paper-filter__button is-active" type="button" data-filter="all">All</button>
   <button class="paper-filter__button" type="button" data-filter="lead">First / Co-first Author</button>
 </div>
+
+<div class="paper-list" markdown="1">
 
 <div class='paper-box paper-box--lead'><div class='paper-box-image'><div><div class="badge">Under Review 2026</div><img src='images/papers/memoryvla_pp.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
@@ -94,6 +98,24 @@ Under Review 2026 |
 [Huggingface](https://huggingface.co/collections/shihao1895/memoryvla)
 
 - MemoryVLA++ is the extended journal version of MemoryVLA, advancing it from past-only memory modeling to full temporal modeling with both past memory and future imagination.
+</div>
+</div>
+
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Under Review 2026</div><img src='images/papers/simple_wam.png' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**What Makes World Action Models Generalize? An Empirical Study of Test-Time Future Modeling**
+
+Renping Zhou\*, Zanlin Ni\*, Zihao Fan, Guohao Fu, Zeyu Liu, **Hao Shi**, Jie Zhang, Chi Bene Chen, Yang Yue, Xueyang Fu, Gao Huang✉
+
+Under Review 2026 |
+[Paper](https://arxiv.org/abs/2609.34981) |
+[Code](https://github.com/LeapLabTHU/Simple-WAM) |
+[Homepage](https://zrporz.github.io/Simple-WAM-Web) |
+[Huggingface](https://huggingface.co/rpzhou/Simple-WAM)
+
+- Future conditioning, rather than clean future generation, is what makes World Action Models generalize. Simple-WAM uses a single pass over fully noised future tokens, achieving stronger generalization while retaining efficiency.
 </div>
 </div>
 
@@ -187,24 +209,6 @@ Yani Zhang\*, Dongming Wu\*, **Hao Shi**, Yingfei Liu, Tiancai Wang, Haoqiang Fa
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Technical Report 2025</div><img src='images/papers/dexbotic.jpeg' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1">
-
-**Dexbotic: Open-Source Vision-Language-Action Toolbox**
-
-Dexbotic Team
-
-Technical Report 2025 |
-[Paper](https://arxiv.org/abs/2510.23511/v1) |
-[Code](https://github.com/Dexmal/dexbotic) |
-[Homepage](https://dexbotic.com) |
-[Huggingface](https://huggingface.co/collections/Dexmal/dexbotic)
-
-- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">3200+ GitHub stars</span>.
-</div>
-</div>
-
-
 <div class='paper-box paper-box--lead'><div class='paper-box-image'><div><div class="badge">ICLR 2025</div><img src='images/papers/densegrounding.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
@@ -241,10 +245,12 @@ Tingliang Feng\*, **Hao Shi\***, Xueyang Liu, Wei Feng, Liang Wan, Yanlin Zhou, 
 </div>
 </div>
 
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var buttons = document.querySelectorAll('.paper-filter__button');
-  var papers = document.querySelectorAll('.paper-box');
+  var papers = document.querySelectorAll('.paper-list .paper-box');
 
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
@@ -262,6 +268,41 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+
+## Industry Projects
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Technical Report 2026</div><img src='images/papers/physical_rsi.png' alt="sym" width="100%" style="aspect-ratio: 16 / 9; object-fit: fill;"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**PhysicalRSI: Recursive Self-Harness for Scaling Embodied Skills**
+
+PhysicalRSI Team
+
+Technical Report 2026 |
+[Code](https://github.com/PhysicalRSI/PhysicalRSI) |
+[Homepage](https://mmlab.hk/research/PhysicalRSI)
+
+- PhysicalRSI is an open research framework for recursive self-improvement of embodied agentic systems that learn and refine robot skills through interaction with environments. It ranks #1 on the RoboDojo leaderboard.
+</div>
+</div>
+
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">Technical Report 2025</div><img src='images/papers/dexbotic.jpeg' alt="sym" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+**Dexbotic: Open-Source Vision-Language-Action Toolbox**
+
+Dexbotic Team
+
+Technical Report 2025 |
+[Paper](https://arxiv.org/abs/2510.23511/v1) |
+[Code](https://github.com/Dexmal/dexbotic) |
+[Homepage](https://dexbotic.com) |
+[Huggingface](https://huggingface.co/collections/Dexmal/dexbotic)
+
+- Dexbotic is an open-source VLA codebase, similar to MMDetection, that unifies mainstream VLA frameworks and benchmarks, provides strong pretrained models, and has received <span style="color:red">3200+ GitHub stars</span>.
+</div>
+</div>
 
 
 # 🎖 Awards
@@ -329,7 +370,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div>
     <strong>2026.09 – present</strong><br>
     <strong>Kinetix AI</strong>, Algorithm and Data R&D Department, Shenzhen<br>
-    Mentor:
+    Mentors:
     <a href="https://scholar.google.com/citations?user=aXdjxb4AAAAJ">Ping Luo</a> and
     <a href="https://scholar.google.com/citations?user=gHy232gAAAAJ">Yanming Shao</a>
   </div>
