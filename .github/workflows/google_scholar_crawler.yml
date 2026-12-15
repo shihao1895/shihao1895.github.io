@@ -25,13 +25,22 @@ jobs:
           cache: pip
           cache-dependency-path: google_scholar_crawler/requirements.txt
 
+      - name: Install dependencies
+        run: python -m pip install -r google_scholar_crawler/requirements.txt
+
       - name: Fetch citation data
-        timeout-minutes: 3
+        timeout-minutes: 5
         env:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: |
-          python -m pip install -r google_scholar_crawler/requirements.txt
-          python google_scholar_crawler/main.py
+          for attempt in 1 2 3; do
+            echo "Fetching citations (attempt $attempt/3)"
+            if timeout 60s python -u google_scholar_crawler/main.py; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          exit 1
 
       - name: Publish citation data
         shell: bash

@@ -7,7 +7,36 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
 import yaml
-from scholarly import scholarly
+from bs4 import BeautifulSoup
+
+
+def fetch_profile(scholar_id):
+    query = urlencode({'user': scholar_id, 'hl': 'en', 'pagesize': 100})
+    with urlopen(f'https://scholar.google.com/citations?{query}', timeout=20) as response:
+        page = BeautifulSoup(response.read(), 'html.parser')
+
+    name = page.select_one('#gsc_prf_in')
+    row = page.select_one('#gsc_rsb_st tbody tr')
+    if not name or not row or row.td.get_text(strip=True) != 'Citations':
+        raise ValueError('Scholar response missing profile or citation table')
+    total = row.select_one('.gsc_rsb_std').get_text(strip=True).replace(',', '')
+    publications = {}
+    for paper in page.select('tr.gsc_a_tr'):
+        link = paper.select_one('a.gsc_a_at[href]')
+        if not link:
+            continue
+        paper_id = parse_qs(urlsplit(link['href']).query)['citation_for_view'][0]
+        if not paper_id.startswith(scholar_id + ':'):
+            raise ValueError('Unexpected Google Scholar author')
+        count = paper.select_one('.gsc_a_ac')
+        value = count.get_text(strip=True).replace(',', '') if count else ''
+        publications[paper_id] = {'num_citations': int(value or 0)}
+    return {
+        'name': name.get_text(strip=True),
+        'scholar_id': scholar_id,
+        'citedby': int(total),
+        'publications': publications,
+    }
 
 
 def fetch_via_serpapi(scholar_id, api_key):
@@ -52,11 +81,7 @@ def main():
     if api_key:
         author = fetch_via_serpapi(scholar_id, api_key)
     else:
-        scholarly.set_timeout(20)
-        scholarly.set_retries(2)
-        author = scholarly.search_author_id(scholar_id)
-        author = scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
-        author['publications'] = {paper['author_pub_id']: paper for paper in author['publications']}
+        author = fetch_profile(scholar_id)
     citations = author.get('citedby')
     if type(citations) is not int or citations < 0:
         raise ValueError('Google Scholar did not return a valid citation total')

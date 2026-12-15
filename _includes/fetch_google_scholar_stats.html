@@ -21,10 +21,12 @@
       }
       if (!response.ok) return;
       const data = await response.json();
+      const snapshot = Date.parse({{ site.data.google_scholar.updated | jsonify }});
+      const updated = new Date(data.updated);
+      if (Number.isFinite(snapshot) && !(updated.getTime() >= snapshot)) return;
 
       if (total && Number.isInteger(data.citedby) && data.citedby >= 0) {
         total.textContent = data.citedby.toLocaleString('en-US');
-        const updated = new Date(data.updated);
         total.title = Number.isNaN(updated.getTime()) ? '' :
           'Citation count as of ' + updated.toLocaleDateString('en-CA');
       }
