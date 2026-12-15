@@ -2,7 +2,6 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
@@ -39,35 +38,23 @@ def fetch_profile(scholar_id):
     }
 
 
-def fetch_via_serpapi(scholar_id, api_key):
-    query = urlencode({
-        'engine': 'google_scholar_author',
-        'author_id': scholar_id,
-        'api_key': api_key,
-        'hl': 'en',
-        'num': 100,
-    })
+def fetch_badge(scholar_id):
+    query = urlencode({'user': scholar_id})
+    url = f'https://google-scholar-badge.vercel.app/citations?{query}'
+    with urlopen(url, timeout=20) as response:
+        badge = json.load(response)
+    value = str(badge.get('message', ''))
+    if badge.get('label') != 'Citations' or not value.isascii() or not value.isdecimal():
+        raise ValueError('Scholar badge did not return a citation count')
+    return {'scholar_id': scholar_id, 'citedby': int(value), 'source': 'google-scholar-badge'}
+
+
+def fetch_author(scholar_id):
     try:
-        with urlopen(f'https://serpapi.com/search.json?{query}', timeout=30) as response:
-            data = json.load(response)
-    except (URLError, TimeoutError):
-        raise RuntimeError('Could not retrieve the Google Scholar profile through SerpApi') from None
-
-    if data.get('error'):
-        raise RuntimeError('SerpApi could not retrieve the Google Scholar profile')
-
-    citation_table = data.get('cited_by', {}).get('table', [])
-    citations = next((row['citations'].get('all') for row in citation_table if 'citations' in row), None)
-    publications = {
-        article['citation_id']: {'num_citations': article.get('cited_by', {}).get('value', 0)}
-        for article in data.get('articles', [])
-    }
-    return {
-        'name': data.get('author', {}).get('name'),
-        'scholar_id': scholar_id,
-        'citedby': citations,
-        'publications': publications,
-    }
+        return fetch_profile(scholar_id)
+    except (OSError, ValueError, KeyError, AttributeError) as error:
+        print(f'Direct Scholar request failed ({error}). Trying Google Scholar Badge.')
+        return fetch_badge(scholar_id)
 
 
 def main():
@@ -77,11 +64,7 @@ def main():
     profile = urlsplit(config['author']['googlescholar'])
     scholar_id = os.environ.get('GOOGLE_SCHOLAR_ID') or parse_qs(profile.query)['user'][0]
 
-    api_key = os.environ.get('SERPAPI_API_KEY')
-    if api_key:
-        author = fetch_via_serpapi(scholar_id, api_key)
-    else:
-        author = fetch_profile(scholar_id)
+    author = fetch_author(scholar_id)
     citations = author.get('citedby')
     if type(citations) is not int or citations < 0:
         raise ValueError('Google Scholar did not return a valid citation total')

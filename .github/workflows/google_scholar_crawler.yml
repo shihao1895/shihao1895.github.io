@@ -30,8 +30,6 @@ jobs:
 
       - name: Fetch citation data
         timeout-minutes: 5
-        env:
-          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         run: |
           for attempt in 1 2 3; do
             echo "Fetching citations (attempt $attempt/3)"
