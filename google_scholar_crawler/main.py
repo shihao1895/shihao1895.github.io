@@ -38,25 +38,6 @@ def fetch_profile(scholar_id):
     }
 
 
-def fetch_badge(scholar_id):
-    query = urlencode({'user': scholar_id})
-    url = f'https://google-scholar-badge.vercel.app/citations?{query}'
-    with urlopen(url, timeout=20) as response:
-        badge = json.load(response)
-    value = str(badge.get('message', ''))
-    if badge.get('label') != 'Citations' or not value.isascii() or not value.isdecimal():
-        raise ValueError('Scholar badge did not return a citation count')
-    return {'scholar_id': scholar_id, 'citedby': int(value), 'source': 'google-scholar-badge'}
-
-
-def fetch_author(scholar_id):
-    try:
-        return fetch_profile(scholar_id)
-    except (OSError, ValueError, KeyError, AttributeError) as error:
-        print(f'Direct Scholar request failed ({error}). Trying Google Scholar Badge.')
-        return fetch_badge(scholar_id)
-
-
 def main():
     crawler_dir = Path(__file__).resolve().parent
     config_file = crawler_dir.parent / '_config.yml'
@@ -64,7 +45,7 @@ def main():
     profile = urlsplit(config['author']['googlescholar'])
     scholar_id = os.environ.get('GOOGLE_SCHOLAR_ID') or parse_qs(profile.query)['user'][0]
 
-    author = fetch_author(scholar_id)
+    author = fetch_profile(scholar_id)
     citations = author.get('citedby')
     if type(citations) is not int or citations < 0:
         raise ValueError('Google Scholar did not return a valid citation total')
