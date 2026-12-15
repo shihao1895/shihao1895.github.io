@@ -1,7 +1,9 @@
 import json
 import os
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, urlopen
 
@@ -10,6 +12,7 @@ import yaml
 
 def fetch_profile(scholar_id):
     token = os.environ.get('APIFY_API_TOKEN', '').strip()
+    token = token.removeprefix('Bearer ').strip().strip('"').strip("'")
     if not token:
         raise RuntimeError('Set APIFY_API_TOKEN in GitHub Actions secrets')
 
@@ -19,8 +22,17 @@ def fetch_profile(scholar_id):
     request = Request(url, data=json.dumps(payload).encode(), headers={
         'Authorization': f'Bearer {token}', 'Content-Type': 'application/json',
     })
-    with urlopen(request, timeout=210) as response:
-        rows = json.load(response)
+    try:
+        with urlopen(request, timeout=210) as response:
+            rows = json.load(response)
+    except HTTPError as error:
+        try:
+            reason = json.load(error)['error']['type']
+        except (ValueError, KeyError, TypeError):
+            reason = None
+        if not isinstance(reason, str) or not re.fullmatch('[a-z-]{3,64}', reason):
+            reason = 'unknown'
+        raise RuntimeError(f'Apify HTTP {error.code} ({reason})') from None
     if not isinstance(rows, list) or len(rows) != 1:
         raise ValueError('Expected one Apify profile')
     row = rows[0]
