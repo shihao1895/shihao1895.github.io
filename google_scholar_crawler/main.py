@@ -2,39 +2,35 @@ import json
 import os
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlsplit
-from urllib.request import urlopen
+from urllib.parse import parse_qs, urlsplit
+from urllib.request import Request, urlopen
 
 import yaml
-from bs4 import BeautifulSoup
 
 
 def fetch_profile(scholar_id):
-    query = urlencode({'user': scholar_id, 'hl': 'en', 'pagesize': 100})
-    with urlopen(f'https://scholar.google.com/citations?{query}', timeout=20) as response:
-        page = BeautifulSoup(response.read(), 'html.parser')
+    token = os.environ.get('APIFY_API_TOKEN', '').strip()
+    if not token:
+        raise RuntimeError('Set APIFY_API_TOKEN in GitHub Actions secrets')
 
-    name = page.select_one('#gsc_prf_in')
-    row = page.select_one('#gsc_rsb_st tbody tr')
-    if not name or not row or row.td.get_text(strip=True) != 'Citations':
-        raise ValueError('Scholar response missing profile or citation table')
-    total = row.select_one('.gsc_rsb_std').get_text(strip=True).replace(',', '')
-    publications = {}
-    for paper in page.select('tr.gsc_a_tr'):
-        link = paper.select_one('a.gsc_a_at[href]')
-        if not link:
-            continue
-        paper_id = parse_qs(urlsplit(link['href']).query)['citation_for_view'][0]
-        if not paper_id.startswith(scholar_id + ':'):
-            raise ValueError('Unexpected Google Scholar author')
-        count = paper.select_one('.gsc_a_ac')
-        value = count.get_text(strip=True).replace(',', '') if count else ''
-        publications[paper_id] = {'num_citations': int(value or 0)}
+    url = ('https://api.apify.com/v2/actors/scrapewise~google-scholar-scraper/'
+           'run-sync-get-dataset-items?timeout=180&maxTotalChargeUsd=0.01')
+    payload = {'authorProfiles': [scholar_id], 'maxArticlesPerAuthor': 0}
+    request = Request(url, data=json.dumps(payload).encode(), headers={
+        'Authorization': f'Bearer {token}', 'Content-Type': 'application/json',
+    })
+    with urlopen(request, timeout=210) as response:
+        rows = json.load(response)
+    if not isinstance(rows, list) or len(rows) != 1:
+        raise ValueError('Expected one Apify profile')
+    row = rows[0]
+    if row.get('type') != 'author' or row.get('profileId') != scholar_id:
+        raise ValueError('Missing or mismatched Apify author profile')
     return {
-        'name': name.get_text(strip=True),
+        'name': row.get('name'),
         'scholar_id': scholar_id,
-        'citedby': int(total),
-        'publications': publications,
+        'citedby': row.get('citationsAll'),
+        'source': 'apify/scrapewise/google-scholar-scraper',
     }
 
 

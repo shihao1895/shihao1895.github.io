@@ -36,7 +36,7 @@ Some examples:
 1. Configure the google scholar citation crawler:
     1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
     1. Set `author.googlescholar` in `_config.yml` to your Google Scholar profile URL.
-    1. Citation updates are paused. The homepage keeps the last verified count. The manual workflow contacts Google Scholar directly.
+    1. Set the Actions secret `APIFY_API_TOKEN` for [Google Scholar Scraper](https://apify.com/scrapewise/google-scholar-scraper). The workflow requests one author total daily at 04:00 UTC or on manual dispatch. Failed runs leave the previous count online.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

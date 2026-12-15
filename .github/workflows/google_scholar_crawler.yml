@@ -1,6 +1,8 @@
 name: Update Google Scholar citations
 
 on:
+  schedule:
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,15 +28,9 @@ jobs:
 
       - name: Fetch citation data
         timeout-minutes: 5
-        run: |
-          for attempt in 1 2 3; do
-            echo "Fetching citations (attempt $attempt/3)"
-            if timeout 60s python -u google_scholar_crawler/main.py; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
-          done
-          exit 1
+        env:
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+        run: python google_scholar_crawler/main.py
 
       - name: Publish citation data
         shell: bash

@@ -38,7 +38,7 @@ AcadHomepage
 1. 配置谷歌学术引用爬虫：
     1. 在你的谷歌学术引用页面的url里找到你的谷歌学术ID：例如，在url https://scholar.google.com/citations?user=SCHOLAR_ID 中，`SCHOLAR_ID`部分即为你的谷歌学术ID。
     1. 将 `_config.yml` 中的 `author.googlescholar` 设为你的谷歌学术主页 URL。
-    1. 引用数自动更新已暂停，主页保留上次核实的数据。手动运行工作流时仅访问 Google Scholar。
+    1. 为 [Google Scholar Scraper](https://apify.com/scrapewise/google-scholar-scraper) 设置 Actions 密钥 `APIFY_API_TOKEN`。工作流每天北京时间中午 12 点或手动触发时仅读取作者总引用数。失败时保留上次发布的数据。
 1. 使用 [favicon-generator](https://redketchup.io/favicon-generator)生成favicon（网页icon文件），并下载所有文件到`REPO/images`。
 1. 修改主页配置文件[_config.yml](../_config.yml):
     1. `title`: 主页标题
